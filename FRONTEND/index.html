@@ -5,11 +5,9 @@
   <title>Lost & Found @ TIP Manila</title>
 <style>
   :root {
-<<<<<<< HEAD
+
     --primary: #ffc20e; /* TIP Yellow */
-=======
     --primary: #ffc20e;
->>>>>>> ffd5d67 (Changes)
     --black: #1e1e1e;
     --white: #ffffff;
     --gray: #f4f4f4;
@@ -17,7 +15,6 @@
     --accent: #f37021;
     --radius: 12px;
   }
-<<<<<<< HEAD
 
   body {
     font-family: "Segoe UI", Arial, sans-serif;
@@ -186,7 +183,7 @@
   <input type="text" id="itemName" name="itemName" placeholder="Item Name" required />
   <textarea id="description" name="description" placeholder="Description" required></textarea>
   <input type="date" id="dateLostOrFound" name="dateLostOrFound" required />
-=======
+
   body { font-family: "Segoe UI", Arial, sans-serif; background: var(--gray); color: var(--black); margin: 0; padding: 0; }
   h1 { background: var(--primary); color: var(--black); text-align: center; padding: 30px 15px; font-size: 2.4rem; margin: 0; font-weight: 700; border-bottom: 3px solid var(--accent); }
 
@@ -257,14 +254,14 @@
   <input type="text"  id="itemName"        name="itemName"        placeholder="Item Name" required />
   <textarea           id="description"     name="description"     placeholder="Description" required></textarea>
   <input type="date"  id="dateLostOrFound" name="dateLostOrFound" required />
->>>>>>> ffd5d67 (Changes)
+
   <select id="status" name="status" required>
     <option value="">Select Status</option>
     <option value="lost">Lost</option>
     <option value="found">Found</option>
   </select>
   <input type="text" id="contactInfo" name="contactInfo" placeholder="Your Contact Info" required />
-<<<<<<< HEAD
+
   <input type="file" id="imageFile" name="image" accept="image/*" />
   <button type="submit">Submit</button>
 </form>
@@ -317,7 +314,7 @@
     } catch (err) {
       console.error('Submission error:', err);
       alert('Failed to submit item: ' + err.message);
-=======
+
   <input type="file" id="imageFile"   name="image" accept="image/*" />
   <button type="submit">Submit</button>
 </form>
@@ -436,13 +433,13 @@
       loadItems();
     } catch (err) {
       alert('Failed to submit: ' + err.message);
->>>>>>> ffd5d67 (Changes)
+
     }
   });
 
   async function loadItems() {
     try {
-<<<<<<< HEAD
+
       console.log('Loading items...');
       const res = await fetch(API_URL);
       let items = await res.json();
@@ -469,7 +466,7 @@
         return;
       }
       
-=======
+
       const res   = await fetch(API);
       let items   = await res.json();
       const search = document.getElementById('searchInput').value.toLowerCase();
@@ -489,7 +486,7 @@
         container.innerHTML = '<p style="text-align:center;width:100%;padding:20px">No items found.</p>';
         return;
       }
->>>>>>> ffd5d67 (Changes)
+
       items.forEach(item => {
         const card = document.createElement('div');
         card.className = 'item-card';
@@ -500,7 +497,7 @@
           Contact: ${item.contactInfo}<br>
           ${item.imageURL ? `<img src="${item.imageURL}" alt="${item.itemName}" />` : ''}
           <br>
-<<<<<<< HEAD
+
           ${item.status !== 'claimed' ? `<button onclick="markClaimed('${item._id}')">Mark as Claimed</button>` : '<span class="claimed">✔ Claimed</span>'}
         `;
         itemsContainer.appendChild(card);
@@ -508,7 +505,7 @@
     } catch (err) {
       console.error('Error loading items:', err);
       itemsContainer.innerHTML = 'Failed to load items.';
-=======
+
           ${item.status !== 'claimed'
             ? `<button onclick="markClaimed('${item._id}')">Mark as Claimed</button>`
             : '<span class="claimed">✔ Claimed</span>'}
@@ -517,13 +514,13 @@
       });
     } catch (err) {
       document.getElementById('itemsContainer').innerHTML = 'Failed to load items.';
->>>>>>> ffd5d67 (Changes)
+
     }
   }
 
   async function markClaimed(id) {
     try {
-<<<<<<< HEAD
+
       console.log('Marking item as claimed:', id);
       const res = await fetch(`${API_URL}/${id}`, { 
         method: 'PATCH',
@@ -555,7 +552,7 @@
   });
   
   // Also call it directly in case DOMContentLoaded already fired
-=======
+
       const res = await fetch(`${API}/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', ...authHeaders() },
@@ -573,7 +570,7 @@
   document.getElementById('filterStatus').addEventListener('change', loadItems);
 
   updateUI();
->>>>>>> ffd5d67 (Changes)
+
   loadItems();
 </script>
 </body>

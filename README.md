@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Lost and Found Application
 
 A web application for managing lost and found items, built with Node.js, Express, and MongoDB.
@@ -357,4 +357,4 @@ npm test
 Import `postman_collection.json` from the repo root.
 Set `base_url` to `http://localhost:5000`.
 Run **Auth → Register** or **Auth → Login** first — the JWT token is auto-saved and used by all other requests.
->>>>>>> ffd5d67 (Changes)
+

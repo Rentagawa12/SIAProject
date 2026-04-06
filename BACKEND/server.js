@@ -2,7 +2,6 @@ import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
-<<<<<<< HEAD
 import path from 'path';
 import { fileURLToPath } from 'url';
 import itemRoutes from './routes/itemRoutes.js';
@@ -51,7 +50,7 @@ if (isDocker) {
   app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 } else {
   // In development, the frontend is in a different directory
-=======
+
 import morgan from 'morgan';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -110,12 +109,12 @@ if (isDocker) {
   app.use(express.static(path.join(__dirname, 'public')));
   app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 } else {
->>>>>>> ffd5d67 (Changes)
+
   app.use(express.static(path.join(__dirname, '../FRONTEND')));
   app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 }
 
-<<<<<<< HEAD
+
 // Catch-all route for SPA (Single Page Application)
 app.get('*', (req, res) => {
   if (isDocker) {
@@ -138,7 +137,7 @@ mongoose.connect(MONGO_URI, {
     console.log(`Server running on port ${PORT}`)
   );
 }).catch(err => console.error(err));
-=======
+
 app.get('*', (req, res) => {
   const base = isDocker
     ? path.join(__dirname, 'public')
@@ -168,4 +167,4 @@ mongoose.connect(MONGO_URI, {
 });
 
 export default app;
->>>>>>> ffd5d67 (Changes)
+
